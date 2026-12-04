@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy a friend</title>
+<link href="css/style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a href="#top" class="brand-title">BUY A FRIEND</a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul>
+          <li>
+            <a href="#different-skin">Different Skin</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+          </li>
+          <li>
+            <a href="#about-achievement">About &amp; Achievement</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+          </li>
+          <li>
+            <a href="#unique-selling-point">Unique Selling Point</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero-section" aria-labelledby="profile-heading">
+        <div class="hero-text">
+          <p class="badge">LIMITED EDITION</p>
+
+          <h1 id="profile-heading" class="hero-heading">
+            Aiman Hakimi<br>
+            Bin Mohd Fadzil
+          </h1>
+
+          <p class="hero-meta">Age: 19 | Gender: Male | Status: Single</p>
+
+          <button type="button" class="claim-btn">Claim Now</button>
+        </div>
+
+        <figure class="profile-figure">
+          <div class="profile-ring">
+            <img src="images/aiman 3.png" alt="Aiman Hakimi Bin Mohd Fadzil" width="350">
+          </div>
+        </figure>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sign In Pop-Up -->
+  <div id="signInModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+      <p class="modal-kicker">BUY A FRIEND</p>
+      <h2 id="signInTitle" class="modal-title">Sign In</h2>
+      <p class="modal-subtitle">Sign in to claim Aiman Hakimi Bin Mohd Fadzil.</p>
+
+      <form id="signInForm" class="modal-form">
+        <div class="modal-field">
+          <label for="usernameInput">Username</label>
+          <input type="text" id="usernameInput" placeholder="Enter username" required>
+        </div>
+
+        <div class="modal-field">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" placeholder="Enter password" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelSignInBtn" class="modal-cancel-btn">Cancel</button>
+          <button type="submit" class="modal-signin-btn">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const claimBtn = document.querySelector(".claim-btn");
+    const signInModal = document.getElementById("signInModal");
+    const signInForm = document.getElementById("signInForm");
+    const cancelSignInBtn = document.getElementById("cancelSignInBtn");
+
+    // Open Sign In pop-up when Claim Now is clicked
+    claimBtn.addEventListener("click", function () {
+      signInModal.classList.add("active");
+      signInModal.setAttribute("aria-hidden", "false");
+    });
+
+    // Close pop-up when Cancel is clicked
+    cancelSignInBtn.addEventListener("click", function () {
+      signInModal.classList.remove("active");
+      signInModal.setAttribute("aria-hidden", "true");
+      signInForm.reset();
+    });
+
+    // Close pop-up when clicking outside the box
+    signInModal.addEventListener("click", function (event) {
+      if (event.target === signInModal) {
+        signInModal.classList.remove("active");
+        signInModal.setAttribute("aria-hidden", "true");
+        signInForm.reset();
+      }
+    });
+
+    // Close pop-up and show alert when Sign In is submitted
+    signInForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      signInModal.classList.remove("active");
+      signInModal.setAttribute("aria-hidden", "true");
+      signInForm.reset();
+      alert("Welcome! Now you can claim Aiman Hakimi!");
+    });
+  </script>
+</body>
+</html>
